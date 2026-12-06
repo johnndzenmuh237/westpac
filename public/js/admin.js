@@ -166,7 +166,7 @@ async function renderOverview(){
 
     <div class="section-label">Market Overview</div>
     <div class="card" style="margin-bottom:20px;">
-      <div class="card-title"><i class="fa-solid fa-chart-line"></i> All Coins ${liveAny ? '<span class="pill pill-cyan"><span class="badge-dot"></span> Live</span>' : '<span class="pill pill-amber">Offline prices</span>'}</div>
+      <div class="card-title"><i class="fa-solid fa-chart-line"></i> All Coins ${liveAny ? '<span class="pill pill-cyan"><span class="badge-dot"></span> Live</span>' : '<span class="pill pill-amber">Prices updating</span>'}</div>
       <div class="grid-2">${marketHtml}</div>
     </div>
 

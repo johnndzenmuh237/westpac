@@ -226,7 +226,7 @@ async function renderDashboard(){
     </div>
 
     <div class="section-label">Market Overview</div>
-    <div class="card"><div class="card-title"><i class="fa-solid fa-chart-line"></i> All Coins ${liveAny ? '<span class="pill pill-cyan"><span class="badge-dot"></span> Live</span>' : '<span class="pill pill-amber">Offline prices</span>'}</div><div class="grid-2">${marketHtml}</div></div>
+    <div class="card"><div class="card-title"><i class="fa-solid fa-chart-line"></i> All Coins ${liveAny ? '<span class="pill pill-cyan"><span class="badge-dot"></span> Live</span>' : '<span class="pill pill-amber">Prices updating</span>'}</div><div class="grid-2">${marketHtml}</div></div>
 
     <div class="section-label">Quick Actions</div>
     <div class="grid-3">
@@ -425,7 +425,7 @@ async function showTransactionReceipt(id){
   const t = [...fiatTxs, ...txs].find(x=>String(x._id||x.id||x.reference||'')===String(id));
   if(!t){ toast('Transaction details could not be loaded. Refresh the page and try again.','err'); return; }
   const isFiat = !!t.currency;
-  const type = isFiat ? (t.type==='admin_credit'?'Administrator account credit':t.type) : txTypeLabel(t);
+  const type = isFiat ? (t.type==='admin_credit'?'Account Credit':t.type) : txTypeLabel(t);
   const amount = isFiat ? `${Number(t.amount).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:8})} ${esc(t.currency)}` : txAmountLabel(t);
   const created = fmtDate(t.createdAt);
   const status = String(t.status||'recorded');
