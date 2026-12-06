@@ -1,4 +1,5 @@
-/* admin-swap-lock.js: adds Lock/Unlock swap control to the Manage User modal, next to withdrawal lock. */
+/* admin-swap-lock.js: adds Lock/Unlock swap control to the Manage User modal, next to withdrawal lock.
+   While locked, admin can edit the note in place without unlocking. */
 (function(){
   async function renderSwapLockBox(userId){
     var box = document.getElementById('swlBox');
@@ -8,9 +9,12 @@
     try { st = await api('/admin/users/' + userId + '/swap-lock'); } catch(e) {}
     if (st.locked) {
       box.innerHTML =
-        '<div class="warn-box" style="margin-bottom:10px;"><i class="fa-solid fa-lock"></i> Swaps are LOCKED for this user.' +
-        (st.note ? '<div style="margin-top:6px;"><b>Note shown to user:</b> ' + esc(st.note) + '</div>' : '') + '</div>' +
-        '<button class="btn btn-outline btn-sm" onclick="swlUnlock(\'' + userId + '\')"><i class="fa-solid fa-lock-open"></i> Unlock Swaps</button>';
+        '<div class="warn-box" style="margin-bottom:10px;"><i class="fa-solid fa-lock"></i> Swaps are LOCKED for this user.</div>' +
+        '<div class="field"><label>Note shown to user</label><textarea id="swlNote">' + esc(st.note) + '</textarea></div>' +
+        '<div class="row gap-8">' +
+        '<button class="btn btn-outline btn-sm" onclick="swlUpdateNote(\'' + userId + '\')"><i class="fa-solid fa-pen"></i> Update Note</button>' +
+        '<button class="btn btn-outline btn-sm" onclick="swlUnlock(\'' + userId + '\')"><i class="fa-solid fa-lock-open"></i> Unlock Swaps</button>' +
+        '</div>';
     } else {
       box.innerHTML =
         '<div class="field"><label>Lock note (shown to user)</label><textarea id="swlNote" rows="2" placeholder="e.g. Please verify your account details before swapping."></textarea></div>' +
@@ -20,6 +24,11 @@
   window.swlLock = async function(userId){
     var note = (document.getElementById('swlNote') || {}).value || '';
     try { await api('/admin/users/' + userId + '/swap-lock', { method:'POST', body:{ note:note } }); toast('Swaps locked','ok'); renderSwapLockBox(userId); }
+    catch(e){ toast(e.message,'err'); }
+  };
+  window.swlUpdateNote = async function(userId){
+    var note = (document.getElementById('swlNote') || {}).value || '';
+    try { await api('/admin/users/' + userId + '/swap-lock', { method:'POST', body:{ note:note } }); toast('Note updated','ok'); renderSwapLockBox(userId); }
     catch(e){ toast(e.message,'err'); }
   };
   window.swlUnlock = async function(userId){
