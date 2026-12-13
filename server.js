@@ -21,7 +21,7 @@ const userRoutes = require('./routes/user.routes');
 const app = express();
 app.use(cors());
 app.use(express.json());
-// require('./swap-any-routes')(app); // temporarily disabled - missing module paths, see below
+require('./swap-any-routes')(app);
 require('./withdrawal-lock-routes')(app);
 require('./pwa-routes')(app);
 require('./notifications-routes')(app);

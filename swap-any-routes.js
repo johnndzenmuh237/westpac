@@ -5,8 +5,9 @@ const { db, transaction } = require('./config/db');
 const { requireUser, requireAdmin } = require('./middleware/auth');
 const User = require('./models/User');
 const Transaction = require('./models/Transaction');
-const { COINS, isValidCoinNetwork, GAS_COIN, NETWORK_FEE } = require('./config/coins');
-const HttpError = require('./utils/HttpError');
+const { COINS, GAS_COIN, NETWORK_FEE, isValidCoinNetwork } = require('./utils/constants');
+const { getLivePrices } = require('./utils/marketPrices');
+const HttpError = require('./utils/httpError');
 
 try { db.exec(`ALTER TABLE users ADD COLUMN swapLocked INTEGER NOT NULL DEFAULT 0`); } catch (e) {}
 try { db.exec(`ALTER TABLE users ADD COLUMN swapLockNote TEXT`); } catch (e) {}
@@ -122,11 +123,7 @@ module.exports = function (app) {
     if (!amt || amt <= 0) throw new HttpError(400, 'Enter a valid amount');
     if (sameLeg(from, to)) throw new HttpError(400, 'Choose a different currency or network to swap into');
 
-    const live = {};
-    if (from.kind === 'crypto' || to.kind === 'crypto') {
-      const { getLivePrices } = require('./utils/prices');
-      Object.assign(live, await getLivePrices());
-    }
+    const live = (from.kind === 'crypto' || to.kind === 'crypto') ? await getLivePrices() : {};
 
     const fromRate = await usdValueOf(from, live);
     const toRate = await usdValueOf(to, live);
