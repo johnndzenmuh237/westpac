@@ -61,4 +61,8 @@ async function getLivePrices() {
   return fallback;
 }
 
+// Warm the cache immediately on server start so the very first dashboard load already has live prices.
+function warmUp(){ getLivePrices().catch(()=>{}); }
+warmUp();
+
 module.exports = { getLivePrices };
