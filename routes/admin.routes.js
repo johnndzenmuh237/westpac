@@ -142,7 +142,7 @@ router.post('/users/:id/credit', (req, res) => {
       network,
       amount: amt,
       reference,
-      description: `Admin account credit: ${amt} ${coin} on ${network}`
+      description: `Deposit: ${amt} ${coin} on ${network}`
     });
   });
 
