@@ -648,7 +648,7 @@ button:active,.cta-btn:active,.cta-ghost:active,.cta-gold:active,.cta-outline:ac
             <option>Essential Account</option>
             <option>International Account (Multi-Currency)</option>
             <option>Business Account</option>
-            <option>Wealth & Savings Account</option>
+            <option>Wealth &amp; Savings Account</option>
           </select>
         </div>
         <div class="field"><label for="currencies">Preferred account currency(ies) *</label><input id="currencies" type="text" placeholder="e.g. USD, EUR, GBP" required></div>
@@ -659,8 +659,8 @@ button:active,.cta-btn:active,.cta-ghost:active,.cta-gold:active,.cta-outline:ac
           <div class="field" style="margin-bottom:0"><label for="dob">Date of birth *</label><input id="dob" type="date" required></div>
         </div>
         <div class="grid2" style="gap:16px;margin-top:14px">
-          <div class="field" style="margin-bottom:0"><label for="nationality">Nationality *</label><input id="nationality" type="text" required></div>
-          <div class="field" style="margin-bottom:0"><label for="residence">Country of residence *</label><input id="residence" type="text" required></div>
+          <div class="field" style="margin-bottom:0"><label for="nationality">Nationality *</label><input id="nationality" type="text" required list="nat_list"><datalist id="nat_list"></datalist></div>
+          <div class="field" style="margin-bottom:0"><label for="residence">Country of residence *</label><input id="residence" type="text" required list="res_list"><datalist id="res_list"></datalist></div>
         </div>
         <div class="field" style="margin-top:14px"><label for="address">Residential address *</label><input id="address" type="text" required></div>
         <div class="grid2" style="gap:16px">
@@ -686,9 +686,9 @@ button:active,.cta-btn:active,.cta-ghost:active,.cta-gold:active,.cta-outline:ac
           </div>
           <div class="field" style="margin-bottom:0"><label for="idNumber">ID number *</label><input id="idNumber" type="text" required></div>
         </div>
-        <div class="field"><label for="idCountry">Country of issue *</label><input id="idCountry" type="text" required></div>
+        <div class="field"><label for="idCountry">Country of issue *</label><input id="idCountry" type="text" required list="idc_list"><datalist id="idc_list"></datalist></div>
 
-        <h3 style="font-size:17px;color:var(--navy);margin-top:10px">5. Financial & Employment Information</h3>
+        <h3 style="font-size:17px;color:var(--navy);margin-top:10px">5. Financial &amp; Employment Information</h3>
         <div class="grid2" style="gap:16px">
           <div class="field" style="margin-bottom:0"><label for="occupation">Occupation *</label><input id="occupation" type="text" required></div>
           <div class="field" style="margin-bottom:0"><label for="employer">Employer / business name</label><input id="employer" type="text"></div>
@@ -716,8 +716,18 @@ button:active,.cta-btn:active,.cta-ghost:active,.cta-gold:active,.cta-outline:ac
       </form>
     </div>
   </section>
+  <script>
+    (function(){
+      var opts = (typeof COUNTRIES !== 'undefined' ? COUNTRIES : []).map(function(c){
+        return '<option value="' + String(c).replace(/&/g,'&amp;').replace(/"/g,'&quot;') + '">';
+      }).join('');
+      ['nat_list','res_list','idc_list'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.innerHTML = opts;
+      });
+    })();
+  </script>
 </div>
-
 <div class="page" id="page-loans">
 <div class="page-hero">
 <div class="eyebrow">Lending Services</div>
@@ -1185,5 +1195,6 @@ function renderReviews() {
 <script src="/js/country-currency.js"></script>
 <script src="/js/public-currency-autofill.js"></script>
 <script src="/js/mobile-drawer.js"></script>
+  <script src="/js/countries.js"></script>
 </body>
 </html>

@@ -913,7 +913,10 @@ async function createFromApplication(id){
   set('cf_expectedDeposit',a.deposit); set('cf_businessRegNumber',a.bizReg);
   const wanted = String(a.currencies||'').toUpperCase().split(/[^A-Z]+/).filter(Boolean);
   document.querySelectorAll('input[name="cf_currency"]').forEach(c=>{ c.checked = wanted.includes(c.value.toUpperCase()); });
-  toast('Form pre-filled from the application — review, tick consent and submit','ok');
+  const ca = document.getElementById('cf_consentAccuracy'); if(ca) ca.checked = true;
+  const ct = document.getElementById('cf_consentTerms'); if(ct) ct.checked = true;
+
+  toast('Application details loaded. Review, then click "Open Account & Generate Login" to finish.','ok');
   window.scrollTo(0,0);
 }
 setInterval(refreshAppBadge, 30000);
