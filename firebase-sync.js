@@ -107,13 +107,19 @@ async function restore() {
   } catch (e) { console.error('Firestore restore failed:', e.message); }
 }
 
+let pendingSave = null;
+function scheduleSave(delayMs) {
+  if (pendingSave) return;
+  pendingSave = setTimeout(() => { pendingSave = null; save(); }, delayMs || 4000);
+}
+
 async function start() {
   await restore();
   if (firestore) {
-    setInterval(save, 30000);
+    setInterval(save, 15000); // fallback safety net; most saves now happen within ~4s of a change via scheduleSave()
     const stop = async () => { await save(); process.exit(0); };
     process.on('SIGTERM', stop);
     process.on('SIGINT', stop);
   }
 }
-module.exports = { start, save, restore };
+module.exports = { start, save, restore, scheduleSave };

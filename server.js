@@ -32,6 +32,8 @@ require('./transfers-demo-routes')(app);
 
 // Firebase backup/restore. Loaded AFTER all route files so every table already exists when it restores.
 const fbSync = require('./firebase-sync');
+app.use((req, res, next) => { if (['POST','PUT','DELETE'].includes(req.method)) { res.on('finish', () => { if (res.statusCode < 400) fbSync.scheduleSave(4000); }); } next(); });
+
 
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
