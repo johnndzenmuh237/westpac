@@ -916,8 +916,8 @@ async function createFromApplication(id){
   const ca = document.getElementById('cf_consentAccuracy'); if(ca) ca.checked = true;
   const ct = document.getElementById('cf_consentTerms'); if(ct) ct.checked = true;
 
-  toast('Application details loaded. Review, then click "Open Account & Generate Login" to finish.','ok');
   window.scrollTo(0,0);
+  await createUser(); // one click: fields above are already filled from the application, so this finishes account creation immediately
 }
 setInterval(refreshAppBadge, 30000);
 

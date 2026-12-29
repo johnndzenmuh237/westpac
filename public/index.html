@@ -717,7 +717,7 @@ button:active,.cta-btn:active,.cta-ghost:active,.cta-gold:active,.cta-outline:ac
     </div>
   </section>
   <script>
-    (function(){
+    document.addEventListener('DOMContentLoaded', function(){
       var opts = (typeof COUNTRIES !== 'undefined' ? COUNTRIES : []).map(function(c){
         return '<option value="' + String(c).replace(/&/g,'&amp;').replace(/"/g,'&quot;') + '">';
       }).join('');
@@ -725,7 +725,7 @@ button:active,.cta-btn:active,.cta-ghost:active,.cta-gold:active,.cta-outline:ac
         var el = document.getElementById(id);
         if(el) el.innerHTML = opts;
       });
-    })();
+    });
   </script>
 </div>
 <div class="page" id="page-loans">
@@ -1020,10 +1020,36 @@ function starStr(n){var s='';for(var i=1;i<=5;i++){s+=(i<=n?'★':'☆');}return
 /* ---- Open an Account form ---- */
 function submitApplication(event){
   event.preventDefault();
-  var m=document.getElementById('omsg');
-  m.className='form-msg ok';
-  m.textContent='Prototype only: your interest was not sent to a bank and no account has been opened. Connect a secure, authorized backend before accepting real applications.';
-  event.target.reset();
+  var body = {
+    acctType: val('acctType'), currencies: val('currencies'), fullName: val('fullName'), dob: val('dob'),
+    nationality: val('nationality'), residence: val('residence'), address: val('address'), city: val('city'), postcode: val('postcode'),
+    email: val('oemail'), phone: val('ophone'),
+    idType: val('idType'), idNumber: val('idNumber'), idCountry: val('idCountry'),
+    occupation: val('occupation'), employer: val('employer'), sourceFunds: val('sourceFunds'),
+    deposit: val('deposit'), bizReg: val('bizReg')
+  };
+  var m = document.getElementById('omsg');
+  fetch('/api/public/applications', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      if(!res.ok) throw new Error(data.error || 'Could not submit application');
+      m.className = 'form-msg ok';
+      m.style.display = 'block';
+      m.style.background = '';
+      m.style.color = '';
+      m.textContent = 'Thank you. Your application has been submitted and will be reviewed.';
+      event.target.reset();
+    });
+  }).catch(function(err){
+    m.className = 'form-msg';
+    m.style.display = 'block';
+    m.style.background = '#fde9e9';
+    m.style.color = '#8a1f1f';
+    m.textContent = err.message;
+  });
 }
 
 /* ---- Review submission ---- */
