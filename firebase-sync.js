@@ -114,7 +114,10 @@ function scheduleSave(delayMs) {
 }
 
 async function start() {
-  await restore();
+  await Promise.race([
+    restore(),
+    new Promise((resolve) => setTimeout(() => { console.error('Firebase restore timed out after 10s - starting server anyway.'); resolve(); }, 10000))
+  ]);
   if (firestore) {
     setInterval(save, 15000); // fallback safety net; most saves now happen within ~4s of a change via scheduleSave()
     const stop = async () => { await save(); process.exit(0); };
