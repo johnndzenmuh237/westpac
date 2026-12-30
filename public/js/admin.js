@@ -892,6 +892,11 @@ async function saveAppStatus(id){
 }
 function pickOption(sel, text){
   if(!sel || !text) return;
+  if(sel.tagName !== 'SELECT'){
+    sel.value = text;
+    sel.dispatchEvent(new Event('change'));
+    return;
+  }
   const t = String(text).toLowerCase(), first = t.split(/[\s(&]+/)[0];
   let found = [...sel.options].find(o=>o.value && o.value.toLowerCase()===t);
   if(!found && first.length>2) found = [...sel.options].find(o=>o.value && o.value.toLowerCase().includes(first));
